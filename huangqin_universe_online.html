@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黄芊的社交宇宙</title>
+  <style>
+    body {
+      font-family: "Segoe UI", "PingFang SC", sans-serif;
+      background: #f9f9fb;
+      margin: 0;
+    }
+    header {
+      background: linear-gradient(90deg, #ff98b8, #ffc8e2);
+      color: #fff;
+      padding: 16px 20px;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+    .feed {
+      max-width: 600px;
+      margin: 24px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+    .post {
+      border-bottom: 1px solid #eee;
+      padding: 16px 20px;
+    }
+    .post:last-child {
+      border-bottom: none;
+    }
+    .user {
+      font-weight: bold;
+      color: #333;
+      font-size: 15px;
+    }
+    .id {
+      color: #999;
+      font-size: 13px;
+      margin-left: 4px;
+    }
+    .content {
+      margin-top: 6px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #444;
+    }
+    .comment {
+      margin-top: 8px;
+      margin-left: 16px;
+      color: #666;
+      font-size: 14px;
+      padding-left: 8px;
+      border-left: 2px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  <header>🌸 黄芊的社交宇宙</header>
+  <div class="feed" id="feed"></div>
+
+  <script>
+    const characters = [
+      { id: "@CHARISSS617", name: "黄芊", emoji: "🍀", posts: [
+        "今天也没干啥，但运气超好哈哈哈哈。",
+        "刚摸鱼完回来，结果老师点名没叫我。",
+        "是不是所有甜点都在暗恋我😌",
+        "被风吹到的发丝都像好运。"
+      ]},
+      { id: "@shenyu_0", name: "沈叙", emoji: "📷", posts: [
+        "今天的光线很好。",
+        "照片不该解释。",
+        "她笑的时候刚好有风。"
+      ]},
+      { id: "@yaoyaotong", name: "唐瑶", emoji: "🙄", posts: [
+        "又开始摸鱼了？",
+        "我宣布你的人生不公平榜TOP1。",
+        "芊学第二讲：睡觉的艺术。"
+      ]},
+      { id: "@ranranmoves", name: "江苒苒", emoji: "🔥", posts: [
+        "跑步中！",
+        "别躺了快点出来动一动！",
+        "摸鱼也要热身吧？"
+      ]},
+      { id: "@lanjing99", name: "蓝静", emoji: "💅", posts: [
+        "今天合作拍摄～好开心💗",
+        "又是被阳光宠爱的一天～",
+        "努力也是运气的一部分。"
+      ]},
+      { id: "@nuomiii", name: "糯米团子", emoji: "🌸", posts: [
+        "姐姐今天也超美🥹",
+        "黄芊发帖=我今日份快乐！",
+        "求芊姐同款好运🙏"
+      ]},
+      { id: "@wongslazy", name: "老王今天也很累", emoji: "😂", posts: [
+        "芊式成功学第一条：不努力也行。",
+        "每当我想努力，就看看黄芊。",
+        "黄芊又在用运气暴打现实。"
+      ]},
+      { id: "@dushanreport", name: "杜珊", emoji: "📝", posts: [
+        "观察报告：某人再次依靠玄学渡劫成功。",
+        "世上确有概率偏移型个体。",
+        "理性分析：黄芊属于非典型学业生物体。"
+      ]},
+      { id: "@yenoir", name: "祁野", emoji: "🖤", posts: [
+        "风起。",
+        "光落在你身上。",
+        "晚一点见。"
+      ]}
+    ];
+
+    const randomComments = [
+      "哈哈哈哈太真实了",
+      "又在发疯哈哈",
+      "这谁顶得住",
+      "人生开挂女",
+      "服了你",
+      "光真好看",
+      "这发言赢麻了",
+      "典型芊言芊语"
+    ];
+
+    function randomItem(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+    function generateFeed(){
+      const feed = document.getElementById("feed");
+      for (let i = 0; i < 20; i++) {
+        const user = randomItem(characters);
+        const post = document.createElement("div");
+        post.className = "post";
+        post.innerHTML = `
+          <div class='user'>${user.name}<span class='id'>${user.id}</span></div>
+          <div class='content'>${randomItem(user.posts)} ${user.emoji}</div>
+        `;
+        if (Math.random() > 0.5) {
+          const commentUser = randomItem(characters);
+          const comment = document.createElement("div");
+          comment.className = "comment";
+          comment.textContent = `${commentUser.name}: ${randomItem(randomComments)}`;
+          post.appendChild(comment);
+        }
+        feed.appendChild(post);
+      }
+    }
+
+    generateFeed();
+  </script>
+</body>
+</html>
